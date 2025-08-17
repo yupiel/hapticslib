@@ -15,6 +15,9 @@ unsafe impl Sync for SyncPtr {}
 /// TODO: remove once implemented
 pub type c_size_t = usize;
 
+/// This is a wrapper around c++ `bool` just to make the unload function signature clearer.
+pub type cxx_bool = c_int;
+
 // ---------- lua ----------
 
 /// The lua state is required by every lua function, however we never directly access it.

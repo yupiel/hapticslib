@@ -2,10 +2,12 @@
 use std::ffi::c_int;
 
 use crate::{
-    haptics::exposed::*,
+    haptics::{exposed::*, intiface},
     superblt::SUPERBLT,
-    types::lua_State,
+    types::{cxx_bool, lua_State},
 };
+
+use log::{error};
 
 #[allow(unused_variables)] // You can remove this if you actually plan to use the lua_State here
 pub fn plugin_setup_lua(L: *mut lua_State) {}
@@ -29,4 +31,13 @@ pub fn plugin_push_lua(L: *mut lua_State) -> c_int {
     superblt_instance.luaY_pushcfunction(L, vibrate, "vibrate");
 
     1
+}
+
+pub fn plugin_unload() -> cxx_bool {
+    let kill_result = intiface::haptics_kill();
+    if &kill_result != "Killing Haptics thread..." {
+        error!("Failed to kill haptics thread: {}", kill_result);
+        return 0;
+    }
+    return 1;
 }

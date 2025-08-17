@@ -20,7 +20,7 @@ use superblt::{
     pd2_logger::{PD2HOOK_LOG, RUST_PD2_LOGGER},
     SUPERBLT, SUPERBLT_EXPORTED_FUNCTIONS,
 };
-use types::{lua_State, lua_access_func, SyncPtr};
+use types::{cxx_bool, lua_State, lua_access_func, SyncPtr};
 
 mod blt_funcs;
 mod globals;
@@ -71,9 +71,15 @@ pub extern "C" fn SuperBLT_Plugin_Init_State(L: *mut lua_State) {
 pub extern "C" fn SuperBLT_Plugin_Update() {
     blt_funcs::plugin_update();
 }
+
 #[no_mangle]
 pub extern "C" fn SuperBLT_Plugin_PushLua(L: *mut lua_State) -> c_int {
     blt_funcs::plugin_push_lua(L)
+}
+
+#[no_mangle]
+pub extern "C" fn SuperBLT_Plugin_Unload() -> cxx_bool {
+    blt_funcs::plugin_unload()
 }
 
 #[no_mangle]
