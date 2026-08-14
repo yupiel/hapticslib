@@ -23,7 +23,7 @@ pub fn get_haptics_sender<'hs>() -> Result<RwLockReadGuard<'hs, Sender<HapticsMe
             Err(_) => Err("Haptics Sender has been poisoned. Try reconnecting.".into()),
         },
         None => {
-            Err("Haptics connection was not previously established. Ignoring kill request".into())
+            Err("Haptics connection was not previously established. Ignoring request.".into())
         }
     }
 }

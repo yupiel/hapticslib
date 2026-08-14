@@ -2,7 +2,7 @@
 
 #[cfg(not(any(
     all(
-        target_arch = "x86",
+        target_arch = "x86_64",
         target_os = "windows",
         any(target_env = "msvc", target_env = "gnu")
     ),
@@ -28,7 +28,7 @@ mod haptics;
 mod superblt;
 mod types;
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn SuperBLT_Plugin_Setup(get_exposed_function: lua_access_func) {
     // We take out the logging function separately to spread our macros throughout the project
     PD2HOOK_LOG.get_or_init(|| unsafe {
@@ -63,31 +63,31 @@ pub extern "C" fn SuperBLT_Plugin_Setup(get_exposed_function: lua_access_func) {
 
     blt_funcs::plugin_init();
 }
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn SuperBLT_Plugin_Init_State(L: *mut lua_State) {
     blt_funcs::plugin_setup_lua(L);
 }
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn SuperBLT_Plugin_Update() {
     blt_funcs::plugin_update();
 }
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn SuperBLT_Plugin_PushLua(L: *mut lua_State) -> c_int {
     blt_funcs::plugin_push_lua(L)
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub static MODULE_LICENCE_DECLARATION: SyncPtr = SyncPtr(
     c"This module is licenced under the GNU GPL version 2 or later, or another compatible licence"
         .as_ptr(),
 );
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub static MODULE_SOURCE_CODE_LOCATION: SyncPtr =
     SyncPtr(c"https://github.com/Siri-chan/Heisters-Haptics".as_ptr());
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub static MODULE_SOURCE_CODE_REVISION: SyncPtr = SyncPtr(c"1".as_ptr());
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub static SBLT_API_REVISION: u64 /*uint64_t*/ = 1; // This is unused still but don't change it

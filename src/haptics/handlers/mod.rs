@@ -1,6 +1,6 @@
 use std::sync::mpsc::Receiver;
 
-use buttplug::client::ButtplugClient;
+use buttplug::ButtplugClient;
 
 use super::channel::HapticsMessage;
 

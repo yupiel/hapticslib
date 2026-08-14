@@ -2,7 +2,7 @@ use std::{ffi::c_int, sync::atomic::Ordering};
 
 use crate::{
     superblt::SUPERBLT,
-    types::{lua_Integer, lua_State},
+    types::{lua_Number, lua_State},
 };
 
 use super::{
@@ -104,7 +104,7 @@ pub extern "C-unwind" fn vibrate(L: *mut lua_State) -> c_int {
     let superblt_instance = SUPERBLT.read().unwrap();
 
     // This is 0 if the param is not an integer, so I will ignore error cases
-    let lua_param: lua_Integer = superblt_instance.luaL_checkinteger(L, 1);
+    let lua_param: lua_Number = superblt_instance.luaL_checknumber(L, 1);
 
     superblt_instance.luaY_pushstring(L, haptics_vibrate(lua_param));
 

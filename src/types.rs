@@ -32,7 +32,7 @@ pub type lua_Number = c_double;
 /// Represents 32-bit integers in lua.
 ///
 /// Equivalent of `i32` in rust or `int` in a bunch of other languages.
-pub type lua_Integer = i32;
+pub type lua_Integer = c_int;
 
 /// Signature of a C-compatible function. The only thing lua accepts.
 pub type lua_CFunction = unsafe extern "C-unwind" fn(L: *mut lua_State) -> c_int;

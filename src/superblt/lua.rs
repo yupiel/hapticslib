@@ -25,7 +25,7 @@ impl SuperBLT {
     create_blt_callable!(lua_toboolean, L: *mut lua_State, index: c_int; c_int);
     create_blt_callable!(lua_tointeger, L: *mut lua_State, index: c_int; lua_Integer);
     create_blt_callable!(lua_tonumber, L: *mut lua_State, index: c_int; lua_Number);
-    create_blt_callable!(lua_tolstring, L: *mut lua_State, index: c_int, len: *const c_size_t; *const c_char);
+    create_blt_callable!(lua_tolstring, L: *mut lua_State, index: c_int, len: *mut c_size_t; *const c_char);
     create_blt_callable!(lua_objlen, L: *mut lua_State, index: c_int; c_size_t);
     create_blt_callable!(lua_touserdata, L: *mut lua_State, index: c_int; *mut c_void);
     // This is actually luaL_loadfilex() (as per Lua 5.2) now. The new parameter corresponds to mode, and specifying NULL causes Lua

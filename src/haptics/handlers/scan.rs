@@ -61,7 +61,7 @@ pub async fn stop(ctx: &HandlerContext) {
             device_list.clear();
 
             for connected_device in ctx.haptics_client.devices() {
-                device_list.push(connected_device.name().into());
+                device_list.push(connected_device.1.name().into());
             }
 
             drop(device_list);

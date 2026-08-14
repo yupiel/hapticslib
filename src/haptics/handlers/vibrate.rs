@@ -1,3 +1,4 @@
+use buttplug::device::ClientDeviceOutputCommand;
 use log::{debug, error};
 
 use super::HandlerContext;
@@ -7,7 +8,8 @@ pub async fn vibrate(ctx: &HandlerContext, strength: f64) {
 
     for device in ctx.haptics_client.devices() {
         device
-            .vibrate(&buttplug::client::ScalarValueCommand::ScalarValue(strength))
+            .1
+            .run_output(&ClientDeviceOutputCommand::Vibrate(strength.into()))
             .await
             .inspect_err(|err| {
                 error!(
